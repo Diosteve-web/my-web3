@@ -13,31 +13,38 @@ export async function fetcher<T>(
   if (!API_KEY) throw new Error("Could not get COINGECKO_API key");
 
   const url = qs.stringifyUrl(
-    {
-      url: `${BASE_URL}${endpoint}`,
-      query: params,
-    },
+    { url: `${BASE_URL}${endpoint}`, query: params },
     { skipEmptyString: true, skipNull: true }
   );
 
-  const response = await fetch(url, {
-    headers: {
-      "x-cg-demo-api-key": API_KEY,  // ✅ changed from x-cg-pro-api-key
-      "Content-Type": "application/json",
-    } as Record<string, string>,
-    next: { revalidate },
-  });
+  // ✅ add abort controller for timeout
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000); // 15 seconds
 
-  if (!response.ok) {
-    const errorBody: CoinGeckoErrorBody = await response
-      .json()
-      .catch(() => ({}));
-    throw new Error(
-      `API ERROR: ${response.status}: ${errorBody.error || response.statusText}`
-    );
+  try {
+    const response = await fetch(url, {
+      headers: {
+        "x-cg-demo-api-key": API_KEY,
+        "Content-Type": "application/json",
+      } as Record<string, string>,
+      next: { revalidate },
+      signal: controller.signal,
+    });
+
+    if (!response.ok) {
+      const errorBody: CoinGeckoErrorBody = await response.json().catch(() => ({}));
+      throw new Error(`API ERROR: ${response.status}: ${errorBody.error || response.statusText}`);
+    }
+
+    return response.json();
+  } catch (error: unknown) {
+    if (error instanceof Error && error.name === "AbortError") {
+      throw new Error("CoinGecko API request timed out — check your internet connection");
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeout);
   }
-
-  return response.json();
 }
 
 export async function getPools(
@@ -45,12 +52,7 @@ export async function getPools(
   network?: string | null,
   contractAddress?: string | null
 ): Promise<PoolData> {
-  const fallback: PoolData = {
-    id: "",
-    address: "",
-    name: "",
-    network: "",
-  };
+  const fallback: PoolData = { id: "", address: "", name: "", network: "" };
 
   if (network && contractAddress) {
     const poolData = await fetcher<{ data: PoolData[] }>(

@@ -11,7 +11,7 @@ export function formatCurrency(
   digits?: number,
   currency?: string,
   showSymbol?: boolean,
-) {
+ ) {
   if (value === null || value === undefined || isNaN(value)) {
     return showSymbol !== false ? '$0.00' : '0.00';
   }
