@@ -1,15 +1,3 @@
-
-export const PERIOD_BUTTON =[
- {value:'daily',label:'1D'},
- {value:'weekly',label:'1W'}
-
-];
-
-
-
-
-
-
 import {
   CandlestickSeriesPartialOptions,
   ChartOptions,
@@ -18,18 +6,9 @@ import {
 } from 'lightweight-charts';
 
 export const navItems = [
-  {
-    label: 'Home',
-    href: '/',
-  },
-  {
-    label: 'Search',
-    href: '/',
-  },
-  {
-    label: 'All Coins',
-    href: '/coins',
-  },
+  { label: 'Home', href: '/' },
+  { label: 'Search', href: '/' },
+  { label: 'All Coins', href: '/coins' },
 ];
 
 const CHART_COLORS = {
@@ -66,36 +45,16 @@ export const getChartConfig = (
   },
   grid: {
     vertLines: { visible: false },
-    horzLines: {
-      visible: true,
-      color: CHART_COLORS.grid,
-      style: 2,
-    },
+    horzLines: { visible: true, color: CHART_COLORS.grid, style: 2 },
   },
-  rightPriceScale: {
-    borderColor: CHART_COLORS.border,
-  },
-  timeScale: {
-    borderColor: CHART_COLORS.border,
-    timeVisible,
-    secondsVisible: false,
-  },
+  rightPriceScale: { borderColor: CHART_COLORS.border },
+  timeScale: { borderColor: CHART_COLORS.border, timeVisible, secondsVisible: false },
   handleScroll: true,
   handleScale: true,
   crosshair: {
     mode: 1,
-    vertLine: {
-      visible: true,
-      color: CHART_COLORS.crosshairVertical,
-      width: 1,
-      style: 0,
-    },
-    horzLine: {
-      visible: true,
-      color: CHART_COLORS.crosshairHorizontal,
-      width: 1,
-      style: 0,
-    },
+    vertLine: { visible: true, color: CHART_COLORS.crosshairVertical, width: 1, style: 0 },
+    horzLine: { visible: true, color: CHART_COLORS.crosshairHorizontal, width: 1, style: 0 },
   },
   localization: {
     priceFormatter: (price: number) =>
