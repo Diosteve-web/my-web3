@@ -2,12 +2,13 @@
   "name": "my-web3",
   "version": "0.1.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
+
+"scripts": {
+  "dev": "node --max-old-space-size=4096 ./node_modules/next/dist/bin/next dev --webpack",
+  "build": "node --max-old-space-size=4096 ./node_modules/next/dist/bin/next build",
+  "start": "next start",
+  "lint": "eslint"
+},
   "dependencies": {
     "clsx": "^2.1.1",
     "lightweight-charts": "^5.1.0",

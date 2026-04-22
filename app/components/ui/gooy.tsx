@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import './GooeyNav.css';
+import './gooy.css';
 
 interface GooeyNavItem {
   label: string;
